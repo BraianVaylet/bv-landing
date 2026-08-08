@@ -255,6 +255,12 @@ export const trainings: TrainingItem[] = [
  */
 export const projects: ProjectItem[] = [
   {
+    title: 'BV Esp32 S3 Claude',
+    description: "Dashboard fisico para el uso de mi plan de Claude, sobre un Waveshare ESP32-S3 con pantalla tactil. Muestra los limites de 5 horas y semanal, y avisa por voz cuando se agotan.",
+    url: 'https://github.com/BraianVaylet/bv-Esp32-S3-claude',
+    logo: "/logos/projects/bv-esp32-s3-claude.png"
+  },
+  {
     title: 'BV Cross',
     description: "Web app para mi seguimiento de ejercicios, cargas y RMs en mis clases de CrossFit.",
     url: 'https://github.com/BraianVaylet/bv-cross',

@@ -30,11 +30,16 @@ pnpm preview
 
 ## La animación del hero
 
-Escena de médanos con luna que sigue las fases lunares al scrollear (`src/components/scene/`):
+Escena WebGL (three.js) de médanos con luna que sigue las fases lunares al scrollear (`src/components/scene/`). Se carga en idle y aparece con fade sobre un gradiente de cielo plano; sin WebGL queda solo el gradiente.
 
-- `geometry.ts` — geometría de médanos (paths SVG + puntos de cresta), única fuente de verdad para el SVG y el spawn de partículas.
-- `moon.ts` — path SVG de la fase lunar (técnica del terminador elíptico), cuantizado a 48 pasos.
-- `particles.ts` — pool fijo de partículas de arena sobre canvas (sin allocations en el loop).
+- `DuneScene.astro` — canvas + gradiente de fondo; carga diferida de `scene.ts`.
+- `glsl.ts` — chunks GLSL compartidos (ruido + campo de altura de los médanos, usado por terreno y arena).
+- `dunes.ts` — terreno desplazado en el vertex shader, sombreado iluminado por la luna.
+- `sand.ts` — arena en GPU (un solo `THREE.Points`, posición procedural según el viento).
+- `moonMesh.ts` — luna con terminador real y cráteres (de noche) / sol (de día), detrás del terreno.
+- `sky.ts` — cielo con gradiente, brillo alrededor de la luna, estrellas y estrella fugaz.
+- `post.ts` — bloom, grano/dither, viñeta.
+- `theme.ts` — puente entre las variables `--scene-*` del tema y los uniforms.
 - `scene.ts` — orquestador: un solo rAF, viento con ráfagas, pausa por IntersectionObserver / visibilidad / `prefers-reduced-motion` (escena estática), cambio de tema vía MutationObserver.
 
 ## Deploy (Vercel)

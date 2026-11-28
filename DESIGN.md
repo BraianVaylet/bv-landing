@@ -417,12 +417,12 @@ corners. It is a *designed absence*, not a broken image — a wall of these stil
 a wall.
 
 ### Dune Scene (signature)
-The hero background: a sky gradient, a phase-accurate moon, two SVG dune layers and a
-canvas of wind-blown sand between them. It is `aria-hidden` and purely decorative, and it
-server-renders a full moon so the scene is correct before hydration and with JavaScript
-off. The far layer occupies the bottom 58% in tierra tones, the near layer the bottom 42%
-in ember tones, and the sand blows in the gap between them. The moon is `clamp(76px, 14vmin, 148px)`
-with a 26px warm glow, and its phase advances with scroll position, quantized to 48 steps.
+The hero background: a single WebGL (three.js) scene — shader dunes in tierra and ember
+tones, GPU wind-blown sand skimming the crests, a moon with a real phase terminator that
+wanes and sets behind the dunes as you scroll, and bloom. It is `aria-hidden` and purely
+decorative. It lazy-loads on idle and fades in over a plain sky gradient; that gradient is
+all that shows before it loads and when WebGL is unavailable. There is no second,
+pre-rendered version of the scene.
 
 It pauses on every axis that matters: off-screen (IntersectionObserver), backgrounded tab
 (visibility), and `prefers-reduced-motion` (renders static). One `requestAnimationFrame`

@@ -4,11 +4,10 @@
  *  - the wind (gust envelope -> accumulated wind distance uniform),
  *  - GPU sand, breathing dunes, sky, and the post chain.
  *
- * Lifecycle mirrors the old canvas scene: the loop only runs while the scene
- * is on screen, the tab is visible and the user accepts motion.
- * `prefers-reduced-motion` renders a static frame (full moon, no sand).
- * If WebGL init fails the `data-webgl` attribute is never set and the
- * server-rendered SVG scene stays visible.
+ * The loop only runs while the scene is on screen, the tab is visible and
+ * the user accepts motion. `prefers-reduced-motion` renders a static frame
+ * (full moon, no sand). If WebGL init fails the `data-webgl` attribute is
+ * never set and only the plain sky gradient behind the canvas shows.
  */
 import * as THREE from 'three';
 import { createSceneUniforms, applyThemeToUniforms } from './theme';
@@ -65,7 +64,7 @@ export function initDuneScene(root: HTMLElement): void {
       powerPreference: 'high-performance',
     });
   } catch {
-    return; // no WebGL: the SVG scene stays
+    return; // no WebGL: the sky gradient stays
   }
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -227,7 +226,7 @@ export function initDuneScene(root: HTMLElement): void {
     event.preventDefault();
     running = false;
     cancelAnimationFrame(rafId);
-    root.removeAttribute('data-webgl'); // fall back to the SVG scene
+    root.removeAttribute('data-webgl'); // fall back to the sky gradient
   });
 
   let resizeTimer = 0;
